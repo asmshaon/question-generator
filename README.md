@@ -36,12 +36,14 @@ cd question-generator
 ### 2. Create and activate virtual environment
 
 **Using venv:**
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
 ```
 
 **Using conda:**
+
 ```bash
 conda create -n question-generator python=3.10 -y
 conda activate question-generator
@@ -102,6 +104,7 @@ ques_list = ques_list[:20]
 ### Modify LLM Settings
 
 Edit `src/helper.py`:
+
 - **Temperature**: Lines 66, 90 (default: 0.3)
 - **Chunk sizes**: Lines 36, 46
 - **Model**: Lines 65, 89
@@ -131,21 +134,27 @@ question-generator/
 ## API Endpoints
 
 ### `GET /`
+
 Serves the main web interface
 
 ### `POST /upload`
+
 Upload a PDF file
+
 - **Request**: FormData with `pdf_file` and `filename`
 - **Response**: `{"msg": "success", "pdf_filename": "path/to/file"}`
 
 ### `POST /analyze`
+
 Generate Q&A from uploaded PDF
+
 - **Request**: FormData with `pdf_filename`
 - **Response**: `{"output_file": "path/to/csv"}` or `{"error": "message"}`
 
 ## Performance Optimization
 
 The application includes several optimizations:
+
 - Uses "stuff" chain type instead of "refine" (3-5x faster)
 - Reduced chunk sizes (5000/800 tokens)
 - Lower temperature (0.3) for faster responses
@@ -157,24 +166,29 @@ Processing time varies based on document size and number of questions.
 ## Troubleshooting
 
 ### Port 8080 already in use
+
 ```bash
 lsof -ti:8080 | xargs kill -9
 ```
 
 ### Missing dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
 ### GROQ API Key error
+
 Ensure your `.env` file exists in the project root with a valid `GROQ_API_KEY`
 
 ### Slow processing
+
 Reduce the number of questions in `app.py` line 46 or decrease chunk sizes in `src/helper.py`
 
 ## Dependencies
 
 Key dependencies include:
+
 - `fastapi` - Web framework
 - `uvicorn` - ASGI server
 - `langchain` - LLM orchestration
@@ -205,6 +219,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Author
 
 **Abu Saleh Muhammad Shaon**
+
 - Email: srabon.php@gmail.com
 - GitHub: [@asmshaon](https://github.com/asmshaon)
 
