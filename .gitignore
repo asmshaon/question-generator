@@ -205,3 +205,48 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Project-specific
+# Uploaded PDF files
+static/docs/
+static/docs/*.pdf
+
+# Generated CSV files
+static/output/
+static/output/*.csv
+
+# Research and temporary files
+research/
+answers.txt
+*.tmp
+*.temp
+
+# Model cache and downloads
+models/
+.cache/
+sentence-transformers/
+.huggingface/
+transformers_cache/
+
+# Data files
+data/*.pdf
+
+# OS-specific
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+.directory
+.Trash-*
+
+# IDE
+.idea/
+*.iml
+*.iws
+.vscode/
+*.code-workspace
